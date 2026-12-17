@@ -176,7 +176,7 @@
         <p class="sub">Copy the numbers from the coin page in Nodiens. Everything updates live as you type.</p>
 
         <div class="btnrow">
-          <button class="btn primary" id="btn-sample" type="button">Load STRK sample</button>
+          <button class="btn primary" id="btn-sample" type="button">Load sample</button>
           <button class="btn ghost" id="btn-clear" type="button">Clear</button>
         </div>
 
@@ -223,7 +223,7 @@
           <div class="field"><label for="in-days">Days until it resolves</label>
             <input id="in-days" type="number" step="any" min="0" inputmode="decimal" placeholder="e.g. 4"></div>
         </div>
-        <p class="hint">Sample data: STRK as captured from Nodiens on 17 Dec 2026.</p>
+        <p class="hint">Starts empty for any coin. Load sample uses STRK as captured from Nodiens on 17 Dec 2026.</p>
       </section>
     </div>
 
@@ -752,7 +752,8 @@ function renderQuiz(){
   el("quiz-next").addEventListener("click", function(){ quizIdx++; renderQuiz(); });
 }
 
-setData(SAMPLE);
+setData({ symbol:"", price:null, c24:null, c7:null, vol:null, health:null,
+          sentiment:0, mi:0, spike:0, target:null, days:null });
 renderQuiz();
 </script>
 </body>
